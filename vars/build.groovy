@@ -16,5 +16,13 @@ def call(String mvnaction) {
                     {
                     sh "mvn clean install"
                     }
+                else if ("${mvnaction}" == "Build")
+                    {
+                    sh "mvn clean package"
+                    }
+                else if ("${mvnaction}" == "Review")
+                    {
+                    sh "mvn pmd:pmd"
+                    }
 
 }
